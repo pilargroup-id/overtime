@@ -10,6 +10,10 @@ function joinClassNames(...classNames) {
 }
 
 function getActionButton(action) {
+  if (action.buttonComponent) {
+    return action.buttonComponent
+  }
+
   const actionKey = String(action.key ?? action.label ?? '').toLowerCase()
 
   if (actionKey === 'edit') {
@@ -96,6 +100,7 @@ export default function DetailCard({
   expandableTitle = 'Detail',
   expandableContent = null,
   actions = [],
+  actionsPosition = 'end',
   className = '',
   emptyLabel = '-',
   defaultExpanded = false,
@@ -126,6 +131,46 @@ export default function DetailCard({
     isInteractive ? 'detail-card-mobile--interactive' : '',
     className,
   )
+
+  const actionsPanel =
+    actions.length > 0 ? (
+      <div className="detail-card-mobile__panel detail-card-mobile__actions">
+        {actions.map((action, index) => {
+          const Icon = action.icon
+          const buttonLabel = action.label ?? action.key ?? 'Action'
+          const ActionButton = getActionButton(action)
+          const buttonKey = action.key ?? `${buttonLabel}-${index}`
+          const handleClick = (event) => {
+            event.stopPropagation()
+            action.onClick?.(event)
+          }
+
+          return ActionButton ? (
+            <ActionButton
+              key={buttonKey}
+              icon={Icon}
+              disabled={action.disabled}
+              label={buttonLabel}
+              {...(action.buttonComponent ? { title: buttonLabel } : {})}
+              onClick={handleClick}
+            />
+          ) : (
+            <CreateButton
+              key={buttonKey}
+              variant="icon"
+              tone={action.variant === 'danger' ? 'danger' : 'default'}
+              type="button"
+              disabled={action.disabled}
+              aria-label={buttonLabel}
+              title={buttonLabel}
+              onClick={handleClick}
+            >
+              {Icon ? <Icon size={16} aria-hidden="true" /> : buttonLabel}
+            </CreateButton>
+          )
+        })}
+      </div>
+    ) : null
 
   return (
     <article
@@ -195,6 +240,8 @@ export default function DetailCard({
         </div>
       ) : null}
 
+      {actionsPosition === 'beforeDetails' ? actionsPanel : null}
+
       {hasExpandableContent ? (
         <details
           className="detail-card-mobile__panel detail-card-mobile__details"
@@ -247,43 +294,7 @@ export default function DetailCard({
         </details>
       ) : null}
 
-      {actions.length > 0 ? (
-        <div className="detail-card-mobile__panel detail-card-mobile__actions">
-          {actions.map((action, index) => {
-            const Icon = action.icon
-            const buttonLabel = action.label ?? action.key ?? 'Action'
-            const ActionButton = getActionButton(action)
-            const buttonKey = action.key ?? `${buttonLabel}-${index}`
-            const handleClick = (event) => {
-              event.stopPropagation()
-              action.onClick?.(event)
-            }
-
-            return ActionButton ? (
-              <ActionButton
-                key={buttonKey}
-                icon={Icon}
-                disabled={action.disabled}
-                label={buttonLabel}
-                onClick={handleClick}
-              />
-            ) : (
-              <CreateButton
-                key={buttonKey}
-                variant="icon"
-                tone={action.variant === 'danger' ? 'danger' : 'default'}
-                type="button"
-                disabled={action.disabled}
-                aria-label={buttonLabel}
-                title={buttonLabel}
-                onClick={handleClick}
-              >
-                {Icon ? <Icon size={16} aria-hidden="true" /> : buttonLabel}
-              </CreateButton>
-            )
-          })}
-        </div>
-      ) : null}
+      {actionsPosition !== 'beforeDetails' ? actionsPanel : null}
 
       {metadataItems.length > 0 ? (
         <div className="detail-card-mobile__panel detail-card-mobile__meta">

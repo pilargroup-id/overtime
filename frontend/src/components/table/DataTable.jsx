@@ -528,6 +528,7 @@ function resolveMobileCardActions(actionsConfig, row, index, defaultActions) {
       label: resolveResponsiveValue(action.label ?? action.key ?? 'Action', row, index),
       variant: resolveResponsiveValue(action.variant, row, index),
       icon: action.icon,
+      buttonComponent: action.buttonComponent,
       disabled: resolveActionFlag(action.disabled, row, index),
       onClick: (event) => action.onClick?.(row, index, event),
     }))
@@ -677,6 +678,7 @@ function buildMobileCardProps({
       index,
       actions,
     ),
+    actionsPosition: resolveResponsiveValue(mobileCardConfig.actionsPosition, row, index) ?? 'end',
     className: resolveResponsiveValue(mobileCardConfig.className, row, index) ?? '',
     defaultExpanded:
       resolveResponsiveValue(mobileCardConfig.defaultExpanded, row, index) ?? false,

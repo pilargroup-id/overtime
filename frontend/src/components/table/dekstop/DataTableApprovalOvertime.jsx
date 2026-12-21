@@ -996,6 +996,28 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
     ],
   )
 
+  const approvalRowActions = isHistoryMode
+    ? []
+    : [
+        {
+          key: 'approve',
+          label: 'Approve',
+          buttonComponent: ButtonApprove,
+          disabled: (row) =>
+            processingApprovalAction === `approve:${getApprovalId(row)}`,
+          onClick: (row) => handleOpenApprovalDialog(row, 'approve'),
+        },
+        {
+          key: 'reject',
+          label: 'Reject',
+          variant: 'danger',
+          buttonComponent: ButtonReject,
+          disabled: (row) =>
+            processingApprovalAction === `reject:${getApprovalId(row)}`,
+          onClick: (row) => handleOpenApprovalDialog(row, 'reject'),
+        },
+      ]
+
   return (
     <>
       {errorMessage && approvalRows.length > 0 ? (
@@ -1027,27 +1049,7 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
             cellStyle: { width: '18%', minWidth: '204px', textAlign: 'center' },
             eyebrow: 'Approval Overtime',
             title: (row) => formatValue(row.request_number),
-            actions: isHistoryMode
-              ? []
-              : [
-                  {
-                    key: 'approve',
-                    label: 'Approve',
-                    buttonComponent: ButtonApprove,
-                    disabled: (row) =>
-                      processingApprovalAction === `approve:${getApprovalId(row)}`,
-                    onClick: (row) => handleOpenApprovalDialog(row, 'approve'),
-                  },
-                  {
-                    key: 'reject',
-                    label: 'Reject',
-                    variant: 'danger',
-                    buttonComponent: ButtonReject,
-                    disabled: (row) =>
-                      processingApprovalAction === `reject:${getApprovalId(row)}`,
-                    onClick: (row) => handleOpenApprovalDialog(row, 'reject'),
-                  },
-                ],
+            actions: approvalRowActions,
             sections: (row) => [
               {
                 title: 'Approval Progress',
@@ -1060,6 +1062,8 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
             ],
           }}
           mobileCard={{
+            actions: approvalRowActions,
+            actionsPosition: 'beforeDetails',
             title: (row) => formatValue(row.employee_name_snapshot),
             subtitle: (row) => formatValue(row.request_number),
             expandableTitle: 'Detail',
