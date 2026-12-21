@@ -4213,6 +4213,15 @@ select {
   color: #b42318;
 }
 
+.approval-overtime-action-button--with-label {
+  width: auto;
+  min-width: 112px;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 .users-table__apps {
   display: flex;
   flex-wrap: wrap;

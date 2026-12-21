@@ -16,6 +16,14 @@ import DialogValidationApproveRO from '../../Dialog/dialog-approval-overtime/Dia
 // import-timeline
 import TimelineHorizontal from '../../timeline/TimelineHorizontal.jsx'
 
+function ButtonApproveWithLabel(props) {
+  return <ButtonApprove {...props} showLabel />
+}
+
+function ButtonRejectWithLabel(props) {
+  return <ButtonReject {...props} showLabel />
+}
+
 const DEFAULT_PAGE_SIZE = 25
 const PAGE_SIZE_OPTIONS = [25, 50, 100]
 const APPROVABLE_REQUEST_STATUS = 'SUBMITTED'
@@ -1018,6 +1026,12 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
         },
       ]
 
+  const approvalMobileActions = approvalRowActions.map((action) => ({
+    ...action,
+    buttonComponent:
+      action.key === 'approve' ? ButtonApproveWithLabel : ButtonRejectWithLabel,
+  }))
+
   return (
     <>
       {errorMessage && approvalRows.length > 0 ? (
@@ -1062,7 +1076,7 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
             ],
           }}
           mobileCard={{
-            actions: approvalRowActions,
+            actions: approvalMobileActions,
             actionsPosition: 'beforeDetails',
             title: (row) => formatValue(row.employee_name_snapshot),
             subtitle: (row) => formatValue(row.request_number),
