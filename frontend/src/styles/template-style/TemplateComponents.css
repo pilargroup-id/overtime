@@ -2020,6 +2020,16 @@ select {
   height: auto;
 }
 
+.report-overtime-table-shell .users-table-wrapper {
+  flex: 1 1 auto;
+  height: auto;
+  max-height: 100%;
+}
+
+.report-overtime-table-shell .users-table {
+  height: auto;
+}
+
 .compensation-type-table-shell .users-table-wrapper,
 .user-permission-table-shell .users-table-wrapper,
 .approval-rules-table-shell .users-table-wrapper {

@@ -766,7 +766,7 @@ const DataTableReport = forwardRef(function DataTableReport(
         </p>
       ) : null}
 
-      <div className="mtickets-table-shell req-overtime-table-shell report-overtime-table-shell">
+      <div className="mtickets-table-shell req-overtime-table-shell report-overtime-table-shell overtime-pagination-bottom">
         <DataTable
           className="mtickets-table"
           rows={requestRows}

@@ -403,7 +403,7 @@ function DataTableReportHistory({
         </p>
       ) : null}
 
-      <div className="mtickets-table-shell req-overtime-table-shell report-overtime-table-shell report-history-table-shell">
+      <div className="mtickets-table-shell req-overtime-table-shell report-overtime-table-shell report-history-table-shell overtime-pagination-bottom">
         <DataTable
           className="mtickets-table"
           rows={requestRows}
