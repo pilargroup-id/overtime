@@ -129,6 +129,7 @@ function buildWhere(filters = {}, authUser = null) {
 
 async function findAll(filters = {}, authUser = null) {
   const where = buildWhere(filters, authUser);
+  const hasLimit = filters.limit !== null && filters.limit !== undefined;
 
   const [rows] = await db.query(
     `SELECT
@@ -201,8 +202,10 @@ async function findAll(filters = {}, authUser = null) {
      LEFT JOIN request_approvals ra ON ra.request_id = r.id
      ${where.clause}
      ORDER BY r.created_at DESC
-     LIMIT ? OFFSET ?`,
-    [...where.params, Number(filters.limit), Number(filters.offset)]
+     ${hasLimit ? 'LIMIT ? OFFSET ?' : ''}`,
+    hasLimit
+      ? [...where.params, Number(filters.limit), Number(filters.offset || 0)]
+      : where.params
   );
 
   return rows;
@@ -315,8 +318,31 @@ async function findStatusesByIds(ids, conn = null) {
   return rows;
 }
 
+async function findExportOptions() {
+  const [[departments], [compensationTypes]] = await Promise.all([
+    db.query(
+      `SELECT
+         r.department_id AS id,
+         MAX(r.department_code_snapshot) AS code,
+         MAX(r.department_name_snapshot) AS name
+       FROM requests r
+       WHERE r.department_id IS NOT NULL
+       GROUP BY r.department_id
+       ORDER BY name ASC`
+    ),
+    db.query(
+      `SELECT id, code, name
+       FROM compensation_types
+       ORDER BY name ASC`
+    ),
+  ]);
+
+  return { departments, compensation_types: compensationTypes };
+}
+
 module.exports = {
   findAll,
+  findExportOptions,
   countAll,
   findById,
   updateTalentaStatus,

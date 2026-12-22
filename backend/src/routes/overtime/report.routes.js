@@ -18,6 +18,20 @@ router.get(
   ReportController.history
 );
 
+router.get(
+  '/export/options',
+  authenticate,
+  requireApp('overtime'),
+  ReportController.exportOptions
+);
+
+router.get(
+  '/export',
+  authenticate,
+  requireApp('overtime'),
+  ReportController.exportReport
+);
+
 router.put(
   '/talenta-status/bulk',
   authenticate,

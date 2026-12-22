@@ -2030,6 +2030,121 @@ select {
   height: auto;
 }
 
+/* -- Report Overtime Export Drawer ----------------------------------- */
+.report-export-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(10, 18, 40, 0.55);
+  animation: report-export-drawer-fade 0.2s ease;
+}
+
+.report-export-drawer {
+  width: min(100%, 420px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  box-shadow: -24px 0 60px rgba(10, 18, 40, 0.28);
+  animation: report-export-drawer-slide 0.25s ease;
+}
+
+.report-export-drawer__header {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.report-export-drawer__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.report-export-drawer__hint {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.report-export-drawer__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.report-export-drawer__error {
+  margin: 0;
+  color: #d92d20;
+}
+
+.report-export-drawer__footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(26, 42, 87, 0.08);
+  background: #f8f9fa;
+}
+
+.report-export-drawer__reset {
+  min-height: 48px;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid rgba(26, 42, 87, 0.14);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1a2a57;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.report-export-drawer__reset:hover:not(:disabled) {
+  background: #eef1f6;
+}
+
+.report-export-drawer__reset:disabled,
+.report-export-drawer__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes report-export-drawer-slide {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes report-export-drawer-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .report-export-drawer__footer > button {
+    flex: 1 1 0;
+  }
+}
+
 .compensation-type-table-shell .users-table-wrapper,
 .user-permission-table-shell .users-table-wrapper,
 .approval-rules-table-shell .users-table-wrapper {

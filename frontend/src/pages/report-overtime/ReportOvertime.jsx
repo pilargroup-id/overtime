@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import ButtonExportReport from '../../components/button/button-report-overtime/ButtonExportReport.jsx'
 import Search from '../../components/search/Search.jsx'
 import DataTableReport, {
   TalentaBulkButton,
@@ -41,6 +42,7 @@ function ReportOvertime({ activePage, searchQuery }) {
               onClick={() => dataTableRef.current?.markSelectedProcessed()}
             />
           ) : null}
+          <ButtonExportReport searchQuery={reportSearchQuery} />
           <Search
             value={reportSearchQuery}
             onChange={setReportSearchQuery}

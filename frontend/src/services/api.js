@@ -222,7 +222,9 @@ const request = async (
   let responseData = null;
 
   if (response.status !== 204) {
-    if (responseType === 'text') {
+    if (responseType === 'blob' && response.ok) {
+      responseData = await response.blob();
+    } else if (responseType === 'text') {
       responseData = await response.text();
     } else {
       const rawText = await response.text();
@@ -331,6 +333,14 @@ const api = {
       api.put(`/overtime/reports/${id}/talenta-status`, data, options),
     bulkUpdateTalentaStatus: (data, options) =>
       api.put('/overtime/reports/talenta-status/bulk', data, options),
+    exportOptions: (options) => api.get('/overtime/reports/export/options', options),
+    exportCsv: (params, options) =>
+      api.get('/overtime/reports/export', {
+        ...options,
+        params,
+        responseType: 'blob',
+        headers: { Accept: 'text/csv, application/json', ...options?.headers },
+      }),
   },
 
   compensationTypes: createResource('/master/compensation-types'),
