@@ -734,7 +734,14 @@ export function DataTableIdentity({ title, subtitle, initials, badge, className 
           {badge}
         </div>
 
-        {subtitle ? <p className="users-table__meta">{subtitle}</p> : null}
+        {subtitle ? (
+          <p
+            className="users-table__meta"
+            title={typeof subtitle === 'string' || typeof subtitle === 'number' ? String(subtitle) : undefined}
+          >
+            {subtitle}
+          </p>
+        ) : null}
       </div>
     </div>
   )
@@ -1007,7 +1014,7 @@ function DataTable({
                               aria-label={detail.buttonLabel ?? detailButtonLabel}
                               title={detail.buttonLabel ?? detailButtonLabel}
                             >
-                              {renderDetailIcon(DetailButtonIcon, isExpanded, 16)}
+                              {renderDetailIcon(DetailButtonIcon, isExpanded, 22)}
                             </CreateButton>
 
                             <div className="users-table__detail-indicator-content">

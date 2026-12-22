@@ -10,6 +10,14 @@ import DialogEditReqOvertime from '../../Dialog/dialog-req-overtime/DialogEditRe
 import ButtonCancelReqOvertime from '../../button/button-req-overtime/ButtonCancelReqOvertime.jsx'
 import ButtonEdit from '../../button/ButtonEdit.jsx'
 
+function ButtonEditWithLabel(props) {
+  return <ButtonEdit {...props} label="Edit" showLabel className="req-overtime-labeled-action" />
+}
+
+function ButtonCancelWithLabel(props) {
+  return <ButtonCancelReqOvertime {...props} label="Cancel" showLabel className="req-overtime-labeled-action" />
+}
+
 const DEFAULT_PAGE_SIZE = 25
 const PAGE_SIZE_OPTIONS = [25, 50, 100, 250, 500]
 
@@ -583,6 +591,25 @@ function DataTableReqOvertime({
     [compensationTypeMap],
   )
 
+  const requestRowActions = [
+    {
+      key: 'edit',
+      label: 'Edit request',
+      buttonComponent: ButtonEditWithLabel,
+      hidden: (request) => !isEditableStatus(request.status),
+      onClick: handleEditRequest,
+    },
+    {
+      key: 'cancel',
+      label: 'Cancel request',
+      variant: 'danger',
+      buttonComponent: ButtonCancelWithLabel,
+      hidden: (request) => !isEditableStatus(request.status),
+      disabled: (request) => String(cancelingRequestId) === String(request.id),
+      onClick: handleCancelRequest,
+    },
+  ]
+
   return (
     <>
       <div className="mtickets-table-shell req-overtime-table-shell overtime-pagination-bottom">
@@ -599,28 +626,16 @@ function DataTableReqOvertime({
             buttonHidden: true,
             columnLabel: 'Action',
             indicatorColumnKey: 'request',
-            headerStyle: { width: '12%', minWidth: '132px', textAlign: 'center' },
-            cellStyle: { width: '12%', minWidth: '132px', textAlign: 'center' },
+            headerStyle: { width: '14%', minWidth: '196px', textAlign: 'center' },
+            cellStyle: {
+              width: '14%',
+              minWidth: '196px',
+              textAlign: 'center',
+              whiteSpace: 'nowrap',
+            },
             eyebrow: 'Request Overtime',
             title: (request) => formatValue(request.request_number),
-            actions: [
-              {
-                key: 'edit',
-                label: 'Edit request',
-                buttonComponent: ButtonEdit,
-                hidden: (request) => !isEditableStatus(request.status),
-                onClick: handleEditRequest,
-              },
-              {
-                key: 'cancel',
-                label: 'Cancel request',
-                variant: 'danger',
-                buttonComponent: ButtonCancelReqOvertime,
-                hidden: (request) => !isEditableStatus(request.status),
-                disabled: (request) => String(cancelingRequestId) === String(request.id),
-                onClick: handleCancelRequest,
-              },
-            ],
+            actions: requestRowActions,
             sections: (request) => [
               {
                 title: 'Result',
@@ -630,6 +645,8 @@ function DataTableReqOvertime({
             ],
           }}
           mobileCard={{
+            actions: requestRowActions,
+            actionsPosition: 'beforeDetails',
             title: (request) => formatValue(request.employee_name_snapshot),
             subtitle: (request) => formatValue(request.request_number),
             expandableTitle: 'Detail',

@@ -1,27 +1,41 @@
-import CreateButton from '../CreateButton.jsx'
 import { XClose } from '../../template/TemplateIcons.jsx'
 
-function ButtonCancelReqOvertime({ className = '', title = 'Cancel request', ...buttonProps }) {
+function ButtonCancelReqOvertime({
+  label = 'Cancel request',
+  size = 16,
+  showLabel = false,
+  className = '',
+  type = 'button',
+  ...buttonProps
+}) {
+  const buttonClassName = [
+    ...(showLabel
+      ? [
+          'approval-overtime-action-button',
+          'approval-overtime-action-button--reject',
+          'approval-overtime-action-button--with-label',
+        ]
+      : [
+          'users-table__icon-button',
+          'users-table__icon-button--pagination-card',
+          'users-table__icon-button--danger',
+        ]),
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <CreateButton
+    <button
+      type={type}
+      className={buttonClassName}
+      aria-label={label}
+      title={label}
       {...buttonProps}
-      variant="bareIcon"
-      type="button"
-      tone="danger"
-      className={[
-        'req-overtime-action-button',
-        'user-permission-action-button',
-        'parent-action-button',
-        'parent-action-button--delete',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      aria-label={buttonProps['aria-label'] ?? title}
-      title={title}
     >
-      <XClose size={24} aria-hidden="true" />
-    </CreateButton>
+      <XClose size={showLabel ? 18 : size} aria-hidden="true" />
+      {showLabel ? <span>{label}</span> : null}
+    </button>
   )
 }
 

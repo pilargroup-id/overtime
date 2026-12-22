@@ -1010,7 +1010,7 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
         {
           key: 'approve',
           label: 'Approve',
-          buttonComponent: ButtonApprove,
+          buttonComponent: ButtonApproveWithLabel,
           disabled: (row) =>
             processingApprovalAction === `approve:${getApprovalId(row)}`,
           onClick: (row) => handleOpenApprovalDialog(row, 'approve'),
@@ -1019,18 +1019,12 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
           key: 'reject',
           label: 'Reject',
           variant: 'danger',
-          buttonComponent: ButtonReject,
+          buttonComponent: ButtonRejectWithLabel,
           disabled: (row) =>
             processingApprovalAction === `reject:${getApprovalId(row)}`,
           onClick: (row) => handleOpenApprovalDialog(row, 'reject'),
         },
       ]
-
-  const approvalMobileActions = approvalRowActions.map((action) => ({
-    ...action,
-    buttonComponent:
-      action.key === 'approve' ? ButtonApproveWithLabel : ButtonRejectWithLabel,
-  }))
 
   return (
     <>
@@ -1059,8 +1053,13 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
             buttonHidden: true,
             columnLabel: 'Action',
             indicatorColumnKey: 'request',
-            headerStyle: { width: '18%', minWidth: '204px', textAlign: 'center' },
-            cellStyle: { width: '18%', minWidth: '204px', textAlign: 'center' },
+            headerStyle: { width: '18%', minWidth: '264px', textAlign: 'center' },
+            cellStyle: {
+              width: '18%',
+              minWidth: '264px',
+              textAlign: 'center',
+              whiteSpace: 'nowrap',
+            },
             eyebrow: 'Approval Overtime',
             title: (row) => formatValue(row.request_number),
             actions: approvalRowActions,
@@ -1076,7 +1075,7 @@ const DataTableApprovalOvertime = forwardRef(function DataTableApprovalOvertime(
             ],
           }}
           mobileCard={{
-            actions: approvalMobileActions,
+            actions: approvalRowActions,
             actionsPosition: 'beforeDetails',
             title: (row) => formatValue(row.employee_name_snapshot),
             subtitle: (row) => formatValue(row.request_number),

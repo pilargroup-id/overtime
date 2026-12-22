@@ -10,7 +10,6 @@ import {
 } from './TemplateIcons.jsx'
 
 import logoPiagam from '../../images/logo-piagam2.svg'
-import logoPiagamTransparent from '../../images/logo-piagam.svg'
 import {
   ALL_DEPARTMENTS_FILTER_ID,
   ALL_DEPARTMENTS_FILTER_LABEL,
@@ -244,13 +243,6 @@ function Header({
 
   return (
     <header className="header-main">
-      <img
-        src={logoPiagamTransparent}
-        alt=""
-        aria-hidden="true"
-        className="header-accent-logo"
-      />
-
       <div className="header-content">
         <div className="header-left">
           {showMenuButton ? (

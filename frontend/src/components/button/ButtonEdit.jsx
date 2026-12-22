@@ -4,11 +4,21 @@ function ButtonEdit({
   label = 'Edit',
   icon: Icon = Edit03,
   size = 16,
+  showLabel = false,
   className = '',
   type = 'button',
   ...buttonProps
 }) {
-  const buttonClassName = ['users-table__icon-button users-table__icon-button--pagination-card', className]
+  const buttonClassName = [
+    ...(showLabel
+      ? [
+          'approval-overtime-action-button',
+          'approval-overtime-action-button--edit',
+          'approval-overtime-action-button--with-label',
+        ]
+      : ['users-table__icon-button', 'users-table__icon-button--pagination-card']),
+    className,
+  ]
     .filter(Boolean)
     .join(' ')
 
@@ -20,7 +30,8 @@ function ButtonEdit({
       title={label}
       {...buttonProps}
     >
-      <Icon size={size} aria-hidden="true" />
+      <Icon size={showLabel ? 18 : size} aria-hidden="true" />
+      {showLabel ? <span>{label}</span> : null}
     </button>
   )
 }
