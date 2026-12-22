@@ -727,7 +727,7 @@ select {
   height: 44px;
   padding: 0 1rem 0 2.75rem;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
   backdrop-filter: blur(10px);
@@ -1402,7 +1402,7 @@ select {
   margin-top: auto;
   padding: 0.7rem 1.35rem;
   border: none;
-  border-radius: 999px;
+  border-radius: 10px;
   background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-dark) 100%);
   color: #fff;
   font-size: 0.9rem;
@@ -1534,7 +1534,7 @@ select {
   justify-content: center;
   gap: 0.45rem;
   padding: 0.75rem 1.2rem;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -2099,7 +2099,7 @@ select {
   min-height: 48px;
   padding: 0.85rem 1.4rem;
   border: 1px solid rgba(26, 42, 87, 0.14);
-  border-radius: 999px;
+  border-radius: 10px;
   background: #ffffff;
   color: #1a2a57;
   font: inherit;
@@ -2141,6 +2141,108 @@ select {
 
 @media (max-width: 480px) {
   .report-export-drawer__footer > button {
+    flex: 1 1 0;
+  }
+}
+
+/* -- Filter Drawer (slide dari kiri) --------------------------------- */
+.filter-button {
+  position: relative;
+}
+
+.filter-button__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1a2a57;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.filter-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  justify-content: flex-start;
+  background: rgba(10, 18, 40, 0.55);
+  animation: report-export-drawer-fade 0.2s ease;
+}
+
+.filter-drawer {
+  width: min(100%, 420px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  box-shadow: 24px 0 60px rgba(10, 18, 40, 0.28);
+  animation: filter-drawer-slide 0.25s ease;
+}
+
+.filter-drawer__header {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.filter-drawer__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.filter-drawer__fields,
+.filter-drawer__body .approval-overtime-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.filter-drawer__body .form-control__label {
+  font-size: 0.78rem;
+}
+
+.filter-drawer__body .form-dropdown__trigger {
+  min-height: 42px;
+  background: #fff;
+}
+
+.filter-drawer__body .approval-overtime-filter-date {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.filter-drawer__body .approval-overtime-filter-date__separator {
+  display: inline;
+}
+
+.filter-drawer__footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(26, 42, 87, 0.08);
+  background: #f8f9fa;
+}
+
+@keyframes filter-drawer-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-drawer__footer > button {
     flex: 1 1 0;
   }
 }
@@ -2989,7 +3091,7 @@ select {
   min-height: 48px;
   padding: 0 2.75rem 0 2.85rem;
   border: 1px solid rgba(26, 42, 87, 0.12);
-  border-radius: 999px;
+  border-radius: 10px;
   background: #ffffff;
   color: var(--primary-blue);
   font: inherit;
@@ -3051,7 +3153,7 @@ select {
   gap: 0.55rem;
   padding: 0.85rem 1.4rem;
   border: none;
-  border-radius: 999px;
+  border-radius: 10px;
   background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-dark) 100%);
   color: #fff;
   font-size: 0.95rem;
@@ -3092,8 +3194,8 @@ select {
 }
 
 .request-overtime-split-button__main {
-  border-top-left-radius: 999px !important;
-  border-bottom-left-radius: 999px !important;
+  border-top-left-radius: 10px !important;
+  border-bottom-left-radius: 10px !important;
   padding-right: 1rem;
 }
 
@@ -3101,8 +3203,8 @@ select {
   width: 48px;
   padding: 0;
   border-left: 1px solid rgba(255, 255, 255, 0.26);
-  border-top-right-radius: 999px !important;
-  border-bottom-right-radius: 999px !important;
+  border-top-right-radius: 10px !important;
+  border-bottom-right-radius: 10px !important;
 }
 
 .request-overtime-split-button__chevron {
@@ -3172,7 +3274,7 @@ select {
   gap: 0.7rem;
   padding: 0.65rem 0.95rem;
   border: 1px solid rgba(26, 42, 87, 0.12);
-  border-radius: 999px;
+  border-radius: 10px;
   background: #ffffff;
   color: var(--primary-blue);
   font: inherit;
@@ -4048,7 +4150,7 @@ select {
   gap: 0.45rem;
   padding: 0.55rem 0.9rem;
   border: 1px solid rgba(42, 157, 143, 0.22);
-  border-radius: 999px;
+  border-radius: 10px;
   background: rgba(42, 157, 143, 0.08);
   color: #18786e;
   font-size: 0.86rem;
@@ -4200,7 +4302,7 @@ select {
   width: 38px;
   height: 38px;
   border: 1px solid rgba(26, 42, 87, 0.12);
-  border-radius: 999px;
+  border-radius: 10px;
   background: #fff;
   color: var(--primary-blue);
   box-shadow: none;
@@ -4704,7 +4806,7 @@ select {
   min-height: 42px;
   padding: 0.25rem 0.35rem 0.25rem 0.85rem;
   border: 1px solid rgba(26, 42, 87, 0.1);
-  border-radius: 999px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.72);
   color: #5a6b88;
   font-size: 0.82rem;
@@ -4735,7 +4837,7 @@ select {
   gap: 0.45rem;
   padding: 0.42rem 0.6rem 0.42rem 0.9rem;
   border: 1px solid rgba(42, 157, 143, 0.32);
-  border-radius: 999px;
+  border-radius: 8px;
   background: #ffffff;
   color: var(--primary-blue);
   font-family: 'IBM Plex Mono', monospace;
@@ -4833,7 +4935,7 @@ select {
   justify-content: center;
   padding: 0.55rem 0.85rem;
   border: 1px solid rgba(26, 42, 87, 0.12);
-  border-radius: 999px;
+  border-radius: 10px;
   background: #fff;
   color: var(--primary-blue);
   font-weight: 600;
@@ -5237,7 +5339,7 @@ select {
   min-height: 40px;
   padding: 0.7rem 0.95rem;
   border: 1px solid rgba(24, 43, 88, 0.12);
-  border-radius: 999px;
+  border-radius: 10px;
   background: rgba(24, 43, 88, 0.04);
   color: var(--primary-blue);
   font-size: 0.84rem;
@@ -5665,7 +5767,7 @@ select {
   gap: 0.5rem;
   padding: 0.75rem 1rem;
   border: 1px solid rgba(26, 42, 87, 0.12);
-  border-radius: 999px;
+  border-radius: 10px;
   background: rgba(24, 43, 88, 0.04);
   color: var(--primary-blue);
   font-size: 0.9rem;
@@ -6513,7 +6615,7 @@ select {
   height: 40px;
   padding: 0 0.95rem 0 2.5rem;
   border: 1px solid rgba(26, 42, 87, 0.12);
-  border-radius: 14px;
+  border-radius: 10px;
   background: #ffffff;
   color: var(--primary-blue);
   transition:
@@ -7637,7 +7739,7 @@ select {
 .form-dropdown__search-input {
   min-height: 40px;
   padding: 0.65rem 0.8rem 0.65rem 2.45rem;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .form-dropdown__search-input::-webkit-search-cancel-button {

@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import ButtonFilter from '../../components/button/ButtonFilter.jsx'
 import ButtonCreateReqOvertime from '../../components/button/button-req-overtime/ButtonCreateReqOvertime.jsx'
+import DrawerFilter from '../../components/Dialog/DrawerFilter.jsx'
 import Dropdown from '../../components/forms/dropdown/Dropdown.jsx'
 import Search from '../../components/search/Search.jsx'
 import DataTableReqOvertime from '../../components/table/dekstop/DataTableReqOvertime.jsx'
@@ -54,6 +56,7 @@ function ReqOvertimePages({ activePage, searchQuery, userPermissions = [] }) {
   const [requestSearchQuery, setRequestSearchQuery] = useState(searchQuery ?? '')
   const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [filterRows, setFilterRows] = useState([])
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
   const pageTitle = activePage?.title ?? 'Request Overtime'
   const pageEyebrow = activePage?.eyebrow ?? 'Overtime'
   const hasBulkReqOvertimeAccess = canUseBulkReqOvertime(userPermissions)
@@ -115,6 +118,9 @@ function ReqOvertimePages({ activePage, searchQuery, userPermissions = [] }) {
     setFilters((currentFilters) => ({ ...currentFilters, [filterName]: value }))
   }
 
+  const activeFilterCount = Object.values(filters).filter(Boolean).length
+  const handleCloseFilter = useCallback(() => setIsFilterOpen(false), [])
+
   return (
     <section
       className="dashboard-panel users-table-card parents-table-card req-overtime-page"
@@ -137,52 +143,65 @@ function ReqOvertimePages({ activePage, searchQuery, userPermissions = [] }) {
             canUseBulkRequest={hasBulkReqOvertimeAccess}
             onCreated={() => setReqOvertimeRefreshKey((currentKey) => currentKey + 1)}
           />
-        </div>
-      </div>
-
-      <div className="req-overtime-filters" aria-label="Filter request overtime">
-        <Dropdown
-          id="request-overtime-filter-request-scope"
-          label="Request type"
-          value={filters.requestScope}
-          options={REQUEST_SCOPE_OPTIONS}
-          onChange={updateFilter('requestScope')}
-        />
-        <Dropdown
-          id="request-overtime-filter-department"
-          label="Department"
-          value={filters.departmentId}
-          options={[{ value: '', label: 'All departments' }, ...filterOptions.departments]}
-          onChange={updateFilter('departmentId')}
-        />
-        <Dropdown
-          id="request-overtime-filter-day-type"
-          label="Day type"
-          value={filters.dayType}
-          options={[{ value: '', label: 'All day types' }, ...filterOptions.dayTypes]}
-          onChange={updateFilter('dayType')}
-        />
-        <Dropdown
-          id="request-overtime-filter-status"
-          label="Status"
-          value={filters.status}
-          options={[{ value: '', label: 'All statuses' }, ...filterOptions.statuses]}
-          onChange={updateFilter('status')}
-        />
-        <div className="form-dropdown">
-          <label className="form-control__label" htmlFor="request-overtime-filter-work-date">
-            <span>Work date</span>
-          </label>
-          <input
-            id="request-overtime-filter-work-date"
-            className="approval-overtime-filter-date__input"
-            type="date"
-            value={filters.workDate}
-            onChange={(event) => updateFilter('workDate')(event.target.value)}
-            aria-label="Work date"
+          <ButtonFilter
+            activeCount={activeFilterCount}
+            isOpen={isFilterOpen}
+            onClick={() => setIsFilterOpen(true)}
           />
         </div>
       </div>
+
+      <DrawerFilter
+        isOpen={isFilterOpen}
+        eyebrow={pageTitle}
+        title="Filter"
+        onClose={handleCloseFilter}
+        onReset={() => setFilters(EMPTY_FILTERS)}
+      >
+        <div className="filter-drawer__fields" aria-label="Filter request overtime">
+          <Dropdown
+            id="request-overtime-filter-request-scope"
+            label="Request type"
+            value={filters.requestScope}
+            options={REQUEST_SCOPE_OPTIONS}
+            onChange={updateFilter('requestScope')}
+          />
+          <Dropdown
+            id="request-overtime-filter-department"
+            label="Department"
+            value={filters.departmentId}
+            options={[{ value: '', label: 'All departments' }, ...filterOptions.departments]}
+            onChange={updateFilter('departmentId')}
+          />
+          <Dropdown
+            id="request-overtime-filter-day-type"
+            label="Day type"
+            value={filters.dayType}
+            options={[{ value: '', label: 'All day types' }, ...filterOptions.dayTypes]}
+            onChange={updateFilter('dayType')}
+          />
+          <Dropdown
+            id="request-overtime-filter-status"
+            label="Status"
+            value={filters.status}
+            options={[{ value: '', label: 'All statuses' }, ...filterOptions.statuses]}
+            onChange={updateFilter('status')}
+          />
+          <div className="form-dropdown">
+            <label className="form-control__label" htmlFor="request-overtime-filter-work-date">
+              <span>Work date</span>
+            </label>
+            <input
+              id="request-overtime-filter-work-date"
+              className="approval-overtime-filter-date__input"
+              type="date"
+              value={filters.workDate}
+              onChange={(event) => updateFilter('workDate')(event.target.value)}
+              aria-label="Work date"
+            />
+          </div>
+        </div>
+      </DrawerFilter>
 
       <DataTableReqOvertime
         key={`${requestSearchQuery}-${Object.values(filters).join('-')}`}

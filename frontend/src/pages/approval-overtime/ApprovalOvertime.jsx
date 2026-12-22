@@ -1,4 +1,7 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+
+import ButtonFilter from '../../components/button/ButtonFilter.jsx'
+import DrawerFilter from '../../components/Dialog/DrawerFilter.jsx'
 
 // import ButtonCreateBulkReqOvertime from '../../components/button/button-req-overtime/ButtonCreateBulkReqOvertime.jsx'
 // import ButtonCreateApproval from '../../components/button/button-approval-overtime/ButtonCreateApproval.jsx'
@@ -19,7 +22,10 @@ function ApprovalOvertime({ activePage, searchQuery }) {
   const [activeTab, setActiveTab] = useState(APPROVAL_OVERTIME_TABS.APPROVAL)
   const [filters, setFilters] = useState(EMPTY_APPROVAL_FILTERS)
   const [selection, setSelection] = useState(EMPTY_SELECTION)
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
   const dataTableRef = useRef(null)
+  const activeFilterCount = Object.values(filters).filter(Boolean).length
+  const handleCloseFilter = useCallback(() => setIsFilterOpen(false), [])
   const pageTitle = activePage?.title ?? 'Request Overtime'
 
   return (
@@ -51,6 +57,11 @@ function ApprovalOvertime({ activePage, searchQuery }) {
             placeholder="Search approval..."
             ariaLabel="Search approval overtime"
           />
+          <ButtonFilter
+            activeCount={activeFilterCount}
+            isOpen={isFilterOpen}
+            onClick={() => setIsFilterOpen(true)}
+          />
           {/* <ButtonCreateApproval
             onCreated={() => setReqOvertimeRefreshKey((currentKey) => currentKey + 1)}
           />
@@ -61,14 +72,20 @@ function ApprovalOvertime({ activePage, searchQuery }) {
         </div>
       </div>
 
-      <div className="approval-overtime-filters-backdrop">
+      <DrawerFilter
+        isOpen={isFilterOpen}
+        eyebrow="Approval Overtime"
+        title="Filter"
+        onClose={handleCloseFilter}
+        onReset={() => setFilters(EMPTY_APPROVAL_FILTERS)}
+      >
         <FilterApprovalOvertime
           filters={filters}
           mode={activeTab}
           refreshKey={reqOvertimeRefreshKey}
           onChange={setFilters}
         />
-      </div>
+      </DrawerFilter>
 
       <DataTableApprovalOvertime
         ref={dataTableRef}
